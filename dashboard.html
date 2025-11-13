@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <title>Painel - Sistema Academia</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header>
+    <h1>🏋️‍♂️ Painel da Academia</h1>
+    <button onclick="logout()" class="btn btn-sair">Sair</button>
+  </header>
+
+  <main>
+    <section class="card">
+      <h2>👤 Cadastro de Usuários</h2>
+      <form id="formUsuarios" class="form">
+        <input type="text" id="nomeUsuario" placeholder="Nome" required>
+        <input type="text" id="cargoUsuario" placeholder="Cargo" required>
+        <button type="submit" class="btn">Adicionar</button>
+      </form>
+      <table id="listaUsuarios" class="tabela"></table>
+    </section>
+
+    <section class="card">
+      <h2>🏃‍♂️ Cadastro de Alunos</h2>
+      <form id="formAlunos" class="form">
+        <input type="text" id="nomeAluno" placeholder="Nome do Aluno" required>
+        <input type="number" id="idadeAluno" placeholder="Idade" required>
+        <button type="submit" class="btn">Adicionar</button>
+      </form>
+      <table id="listaAlunos" class="tabela"></table>
+    </section>
+
+    <section class="card">
+      <h2>💪 Cadastro de Planos</h2>
+      <form id="formPlanos" class="form">
+        <input type="text" id="tipoPlano" placeholder="Tipo de Plano" required>
+        <input type="number" id="valorPlano" placeholder="Valor (R$)" required>
+        <button type="submit" class="btn">Adicionar</button>
+      </form>
+      <table id="listaPlanos" class="tabela"></table>
+    </section>
+  </main>
+
+  <script src="script.js"></script>
+</body>
+</html>
