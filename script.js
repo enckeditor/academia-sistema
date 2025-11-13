@@ -1,4 +1,4 @@
-// ===== LOGIN =====
+
 const loginForm = document.getElementById("loginForm");
 
 if (loginForm) {
@@ -16,31 +16,27 @@ if (loginForm) {
   });
 }
 
-// ===== LOGOUT =====
+
 function logout() {
   localStorage.removeItem("logado");
   window.location.href = "index.html";
 }
 
-// ===== PROTEGE O DASHBOARD =====
+
 if (window.location.pathname.includes("dashboard.html")) {
   if (localStorage.getItem("logado") !== "true") {
     window.location.href = "index.html";
   }
 }
 
-// ===== FUNÇÃO DE CADASTRO GENÉRICA (AGORA COM LOCALSTORAGE) =====
 function criarCadastro(formId, tabelaId, campos) {
   const form = document.getElementById(formId);
   const tabela = document.getElementById(tabelaId);
 
-  // Carrega dados salvos (se existirem)
   let dados = JSON.parse(localStorage.getItem(formId)) || [];
 
-  // Atualiza tabela logo ao abrir
   atualizarTabela();
 
-  // Adicionar novo item
   form.addEventListener("submit", (e) => {
     e.preventDefault();
     const novo = {};
@@ -53,7 +49,6 @@ function criarCadastro(formId, tabelaId, campos) {
     atualizarTabela();
   });
 
-  // Atualiza a tabela visualmente
   function atualizarTabela() {
     tabela.innerHTML = `
       <tr>
@@ -74,16 +69,14 @@ function criarCadastro(formId, tabelaId, campos) {
     });
   }
 
-  // Função para salvar no localStorage
+  // salvar no localStorage
   function salvarDados() {
     localStorage.setItem(formId, JSON.stringify(dados));
   }
 
-  // Expondo para as funções globais
   window[formId] = { dados, campos, atualizarTabela, salvarDados };
 }
 
-// ===== FUNÇÕES GLOBAIS =====
 function editarItem(index, formId) {
   const { dados, campos, atualizarTabela, salvarDados } = window[formId];
   campos.forEach(c => document.getElementById(c).value = dados[index][c]);
@@ -101,7 +94,6 @@ function excluirItem(index, formId) {
   }
 }
 
-// ===== FORMATAÇÃO DOS CAMPOS (para cabeçalhos mais bonitos) =====
 function formatarCampo(texto) {
   return texto
     .replace("Usuario", "Usuário")
@@ -110,7 +102,6 @@ function formatarCampo(texto) {
     .replace(/([A-Z])/g, " $1");
 }
 
-// ===== INICIALIZAR CADASTROS =====
 if (document.getElementById("formUsuarios")) {
   criarCadastro("formUsuarios", "listaUsuarios", ["nomeUsuario", "cargoUsuario"]);
   criarCadastro("formAlunos", "listaAlunos", ["nomeAluno", "idadeAluno"]);
